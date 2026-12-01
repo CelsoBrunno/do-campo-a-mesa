@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Pedido {{ pedido.numero }}{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <p class="card-origem"><a href="{% url 'painel_pedidos' %}">Pedidos</a></p>
+  <h1>Pedido {{ pedido.numero }}</h1>
+  <p>
+    <span class="selo selo-{{ pedido.status }}">{{ pedido.get_status_display }}</span>
+    <span class="selo selo-{{ pedido.status_pagamento }}">{{ pedido.get_status_pagamento_display }}</span>
+  </p>
+  <p>Cliente: {{ pedido.cliente.first_name|default:pedido.cliente.username }}</p>
+  {% if pedido.cliente.perfil %}
+    <p>Telefone: {{ pedido.cliente.perfil.telefone }}</p>
+    {% with link=pedido.cliente.perfil|whatsapp:"Olá, recebi seu pedido no Do Campo a Mesa." %}
+      {% if link %}<p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>{% endif %}
+    {% endwith %}
+  {% else %}
+    <p>Telefone não informado.</p>
+  {% endif %}
+  <p>{{ pedido.get_forma_recebimento_display }}
+    {% if pedido.forma_recebimento == 'entrega' %} em {{ pedido.endereco_entrega }}{% else %} em {{ pedido.produtor.local_retirada }}{% endif %}
+  </p>
+  <p>Pagamento escolhido: {{ pedido.get_forma_pagamento_display }}. Confirme aqui quando o valor entrar na sua conta ou na sua mão.</p>
+  {% if pedido.observacao %}<p>Recado: {{ pedido.observacao|linebreaksbr }}</p>{% endif %}
+  <div class="tabela-wrap">
+    <table>
+      <thead><tr><th>Produto</th><th>Qtd.</th><th>Preço na época</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for item in pedido.itens.all %}
+          <tr>
+            <td>{{ item.nome_produto }}</td>
+            <td>{{ item.quantidade }} {{ item.unidade|unidade_label }}</td>
+            <td>{{ item.preco_unitario|moeda }}</td>
+            <td>{{ item.subtotal|moeda }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="preco">Total: {{ pedido.total|moeda }}</p>
+  {% if pedido.status != 'cancelado' %}
+    <form method="post" class="formulario">
+      {% csrf_token %}
+      {% include "includes/form_campos.html" %}
+      <button class="botao" type="submit">Atualizar pedido</button>
+    </form>
+  {% endif %}
+{% endblock %}

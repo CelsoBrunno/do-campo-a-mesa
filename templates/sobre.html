@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block titulo %}Sobre{% endblock %}
+{% block conteudo %}
+  <article class="texto">
+    <h1>Sobre o Do Campo a Mesa</h1>
+    <p>Este site é um marketplace local da agricultura familiar. A pergunta que ele responde é como uma plataforma simples devolve autonomia a quem produz e, ao mesmo tempo, liga a comunidade escolar a um alimento fresco, com nome e endereço.</p>
+    <p>Hoje há {{ total_produtores }} banca{{ total_produtores|pluralize:"s" }} e {{ total_produtos }} produto{{ total_produtos|pluralize:"s" }} à venda.</p>
+
+    <h2>O problema</h2>
+    <ul>
+      <li>O escoamento depende de feira esporádica ou de atravessador, e a margem de quem planta fica pequena.</li>
+      <li>Sem previsão de venda, alimento perecível se perde no campo.</li>
+      <li>Falta uma ferramenta simples para o produtor mostrar o que tem e cuidar dos pedidos.</li>
+      <li>Quem mora perto não sabe quem produz o alimento da própria região.</li>
+    </ul>
+
+    <h2>O que o site faz</h2>
+    <ul>
+      <li>Cataloga produtores e produtos, com foto, preço, descrição e quantidade.</li>
+      <li>Mostra as bancas pela cidade escolhida ou pela localização de quem está navegando.</li>
+      <li>Recebe o pedido com retirada na propriedade ou entrega combinada, quando a família oferece.</li>
+      <li>Informa a chave Pix e registra se o pagamento será Pix ou dinheiro, sempre direto ao produtor.</li>
+      <li>Guarda a história da família e textos para a escola usarem em sala.</li>
+      <li>Mostra no painel os pedidos, o histórico e um resumo do que foi vendido e do que já foi recebido.</li>
+    </ul>
+
+    <h2>O que o site não faz</h2>
+    <ul>
+      <li>Não fica com comissão e não processa o pagamento.</li>
+      <li>Não tem equipe de entrega. Quem entrega, quando entrega, é o próprio produtor, no combinado com o cliente.</li>
+      <li>Não tem chat. O telefone e o WhatsApp da família estão na banca e no pedido.</li>
+      <li>Não aceita cartão nesta etapa. Pix e dinheiro vêm primeiro.</li>
+    </ul>
+
+    <h2>Como usar</h2>
+    <p>Quem compra cria uma conta, escolhe a cidade, monta o carrinho e confirma o pedido. Quem produz cria uma conta de produtor, completa a história, a chave Pix e os produtos, e acompanha os pedidos no painel.</p>
+    <p><a class="botao" href="{% url 'cadastrar' %}">Criar conta</a></p>
+  </article>
+{% endblock %}

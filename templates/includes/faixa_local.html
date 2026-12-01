@@ -1,0 +1,19 @@
+<section class="faixa-local">
+  {% if modo == 'geo' and dentro %}
+    <p>Mostrando produtores a até {{ raio_km }} km de você.</p>
+  {% elif modo == 'geo' %}
+    <p>Não há produtores no raio de {{ raio_km }} km. Estes são os mais próximos com o lugar marcado no mapa.</p>
+  {% elif modo == 'cidade' %}
+    <p>Mostrando produtores em <strong>{{ cidade_ativa }}</strong>.</p>
+  {% else %}
+    <p>Mostrando produtores de todas as cidades. Escolha a sua ou use “Perto de mim”.</p>
+  {% endif %}
+  {% if modo != 'todos' %}
+    <form method="post" action="{% url 'localizacao' %}">
+      {% csrf_token %}
+      <input type="hidden" name="limpar" value="1">
+      <input type="hidden" name="proxima" value="{{ request.path }}">
+      <button type="submit" class="botao botao-pequeno botao-secundario">Ver todas as cidades</button>
+    </form>
+  {% endif %}
+</section>

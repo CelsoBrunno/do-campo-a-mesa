@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Pedidos recebidos{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <h1>Pedidos recebidos</h1>
+  <form class="busca" method="get">
+    <label for="status">Situação</label>
+    <select class="campo" id="status" name="status">
+      <option value="">Todas</option>
+      {% for valor, rotulo in opcoes_status %}
+        <option value="{{ valor }}" {% if status == valor %}selected{% endif %}>{{ rotulo }}</option>
+      {% endfor %}
+    </select>
+    <button class="botao botao-pequeno" type="submit">Filtrar</button>
+  </form>
+  {% if pagina.object_list %}
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Pedido</th><th>Cliente</th><th>Quando</th><th>Recebimento</th><th>Pagamento</th><th>Total</th></tr></thead>
+        <tbody>
+          {% for pedido in pagina %}
+            <tr>
+              <td><a href="{% url 'painel_pedido' pedido.pk %}">{{ pedido.numero }}</a><br><span class="selo selo-{{ pedido.status }}">{{ pedido.get_status_display }}</span></td>
+              <td>{{ pedido.cliente.first_name|default:pedido.cliente.username }}</td>
+              <td>{{ pedido.criado_em|date:"d/m/Y H:i" }}</td>
+              <td>{{ pedido.get_forma_recebimento_display }}</td>
+              <td>{{ pedido.get_forma_pagamento_display }} · {{ pedido.get_status_pagamento_display }}</td>
+              <td>{{ pedido.total|moeda }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "includes/paginacao.html" %}
+  {% else %}
+    <p class="vazio">Nenhum pedido nesta situação.</p>
+  {% endif %}
+{% endblock %}

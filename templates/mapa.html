@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block titulo %}Mapa{% endblock %}
+{% block extra_head %}
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+{% endblock %}
+{% block conteudo %}
+  <h1>Mapa dos produtores</h1>
+  <p>Os pontos são as propriedades que marcaram latitude e longitude. Quem ainda não marcou aparece na lista.</p>
+  <div id="mapa" class="mapa-caixa" role="region" aria-label="Mapa das propriedades"></div>
+  <div class="tabela-wrap">
+    <table>
+      <thead>
+        <tr><th>Propriedade</th><th>Cidade</th><th>Retirada</th><th>No mapa</th></tr>
+      </thead>
+      <tbody>
+        {% for produtor in produtores %}
+          <tr>
+            <td><a href="{{ produtor.get_absolute_url }}">{{ produtor.nome_propriedade }}</a></td>
+            <td>{{ produtor.cidade }}</td>
+            <td>{{ produtor.local_retirada }}</td>
+            <td>{% if produtor.latitude != None %}Sim{% else %}Ainda sem ponto{% endif %}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="4">Nenhum produtor cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
+{% block scripts %}
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  {{ marcadores|json_script:"marcadores" }}
+  <script src="{% static 'js/mapa.js' %}"></script>
+{% endblock %}

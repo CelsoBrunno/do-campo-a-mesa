@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block titulo %}Excluir {{ produto.nome }}{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <h1>Excluir {{ produto.nome }}?</h1>
+  <p>Se este produto já entrou em algum pedido, ele será só ocultado da loja, para o histórico continuar íntegro.</p>
+  <form method="post">
+    {% csrf_token %}
+    <button class="botao botao-perigo" type="submit">Excluir</button>
+    <a href="{% url 'painel_produtos' %}">Voltar</a>
+  </form>
+{% endblock %}

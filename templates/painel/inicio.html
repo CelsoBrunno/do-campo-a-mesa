@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <h1>Olá, {{ request.user.first_name }}</h1>
+  <p>Banca {{ request.user.produtor.nome_propriedade }}. O dinheiro dos pedidos não passa por aqui: você marca quando o Pix ou o dinheiro chegou.</p>
+  <section class="resumo-numeros">
+    <article class="numero"><span>Pedidos novos</span><strong>{{ resumo.pendentes }}</strong></article>
+    <article class="numero"><span>Em aberto</span><strong>{{ resumo.abertos }}</strong></article>
+    <article class="numero"><span>Vendas no mês</span><strong>{{ resumo.vendas_mes|moeda }}</strong></article>
+    <article class="numero"><span>Já recebido</span><strong>{{ resumo.recebido|moeda }}</strong></article>
+    <article class="numero"><span>Aguardando pagamento</span><strong>{{ resumo.aguardando|moeda }}</strong></article>
+    <article class="numero"><span>Produtos cadastrados</span><strong>{{ resumo.produtos }}</strong></article>
+  </section>
+  <section class="secao">
+    <h2>Pedidos recentes</h2>
+    {% if ultimos %}
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Pedido</th><th>Cliente</th><th>Total</th><th>Situação</th></tr></thead>
+          <tbody>
+            {% for pedido in ultimos %}
+              <tr>
+                <td><a href="{% url 'painel_pedido' pedido.pk %}">{{ pedido.numero }}</a></td>
+                <td>{{ pedido.cliente.first_name|default:pedido.cliente.username }}</td>
+                <td>{{ pedido.total|moeda }}</td>
+                <td><span class="selo selo-{{ pedido.status }}">{{ pedido.get_status_display }}</span></td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p class="vazio">Nenhum pedido ainda. Quando alguém reservar um produto, ele aparece aqui.</p>
+    {% endif %}
+  </section>
+  {% if mais_vendidos %}
+    <section class="secao">
+      <h2>Mais vendidos</h2>
+      <ul>
+        {% for item in mais_vendidos %}
+          <li>{{ item.nome_produto }} — {{ item.quantidade_total }} {{ item.unidade|unidade_label }} — {{ item.valor_total|moeda }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+{% endblock %}

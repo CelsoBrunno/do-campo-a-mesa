@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Minha banca{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <h1>Minha banca</h1>
+  {% if produtor.foto %}
+    <p><img class="miniatura" src="{{ produtor.foto.url }}" alt="Foto atual da propriedade"></p>
+  {% else %}
+    <p>{% include "includes/sem_imagem.html" with classe="miniatura" %}</p>
+    <p class="ajuda">Sem imagem. A banca aparece assim até você enviar uma foto da propriedade.</p>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" class="formulario">
+    {% csrf_token %}
+    {% include "includes/form_campos.html" %}
+    <p><button type="button" class="botao botao-secundario" id="usar-geo-cadastro">Marcar minha localização no mapa</button></p>
+    <button class="botao" type="submit">Salvar banca</button>
+  </form>
+{% endblock %}

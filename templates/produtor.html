@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}{{ produtor.nome_propriedade }}{% endblock %}
+{% block conteudo %}
+  <p class="card-origem"><a href="{% url 'produtores' %}">Produtores</a> · {{ produtor.cidade }}</p>
+  <div class="layout-produto">
+    <div>
+      <div class="produto-foto">
+        {% if produtor.foto %}
+          <img src="{{ produtor.foto.url }}" alt="{{ produtor.nome_propriedade }}">
+        {% else %}
+          {% include "includes/sem_imagem.html" %}
+        {% endif %}
+      </div>
+    </div>
+    <div>
+      <h1>{{ produtor.nome_propriedade }}</h1>
+      <p>{{ produtor.local_retirada }}</p>
+      {% if distancia != None %}<p class="distancia">{{ distancia }} km de você</p>{% endif %}
+      <p>
+        {% if produtor.oferece_entrega %}
+          <span class="selo">Retirada ou entrega combinada</span>
+        {% else %}
+          <span class="selo selo-recebido">Só retirada na propriedade</span>
+        {% endif %}
+      </p>
+      {% if produtor.oferece_entrega and produtor.info_entrega %}
+        <p>{{ produtor.info_entrega }}</p>
+      {% endif %}
+      {% if produtor.user.perfil %}
+        <p>Telefone: {{ produtor.user.perfil.telefone }}</p>
+        {% with link=produtor.user.perfil|whatsapp:"Olá, vi seus produtos no Do Campo a Mesa." %}
+          {% if link %}
+            <p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Combinar pelo WhatsApp</a></p>
+          {% endif %}
+        {% endwith %}
+      {% endif %}
+      <p class="ajuda">Não há chat dentro do site. A combinação da entrega é por telefone ou WhatsApp, direto com a família. O pagamento também é direto: Pix na chave abaixo ou dinheiro na hora.</p>
+      <p>Pix: <code id="pix-{{ produtor.pk }}">{{ produtor.chave_pix }}</code>
+        <button type="button" class="botao botao-pequeno botao-secundario" data-copiar="pix-{{ produtor.pk }}">Copiar Pix</button>
+      </p>
+    </div>
+  </div>
+
+  {% if produtor.historia %}
+    <section class="secao texto">
+      <h2>História da família</h2>
+      {{ produtor.historia|linebreaks }}
+    </section>
+  {% endif %}
+
+  <section class="secao">
+    <h2>Produtos desta banca</h2>
+    {% if produtos %}
+      <div class="grade">
+        {% for produto in produtos %}
+          {% include "includes/card_produto.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="vazio">Esta banca ainda não publicou produtos.</p>
+    {% endif %}
+  </section>
+{% endblock %}

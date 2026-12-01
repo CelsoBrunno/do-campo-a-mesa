@@ -1,0 +1,8 @@
+<nav class="menu-painel" aria-label="Painel do produtor">
+  <a href="{% url 'painel' %}" {% if request.resolver_match.url_name == 'painel' %}aria-current="page"{% endif %}>Resumo</a>
+  <a href="{% url 'painel_produtos' %}" {% if 'produto' in request.resolver_match.url_name %}aria-current="page"{% endif %}>Produtos</a>
+  <a href="{% url 'painel_pedidos' %}" {% if request.resolver_match.url_name == 'painel_pedidos' or request.resolver_match.url_name == 'painel_pedido' %}aria-current="page"{% endif %}>Pedidos</a>
+  <a href="{% url 'painel_vendas' %}" {% if request.resolver_match.url_name == 'painel_vendas' %}aria-current="page"{% endif %}>Vendas</a>
+  <a href="{% url 'painel_perfil' %}" {% if request.resolver_match.url_name == 'painel_perfil' %}aria-current="page"{% endif %}>Minha banca</a>
+  <a href="{{ request.user.produtor.get_absolute_url }}">Ver na loja</a>
+</nav>

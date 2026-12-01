@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}{{ produto.nome }}{% endblock %}
+{% block conteudo %}
+  <p class="card-origem"><a href="{% url 'produtos' %}">Produtos</a> · {{ produto.categoria.nome }}</p>
+  <div class="layout-produto">
+    <div class="produto-foto">
+      {% if produto.foto %}
+        <img src="{{ produto.foto.url }}" alt="{{ produto.nome }}">
+      {% else %}
+        {% include "includes/sem_imagem.html" %}
+      {% endif %}
+    </div>
+    <div>
+      <h1>{{ produto.nome }}</h1>
+      <p class="preco">{{ produto.preco|moeda }} <span>/ {{ produto.unidade|unidade_label }}</span></p>
+      <p>{{ produto.descricao|linebreaksbr }}</p>
+      <p>Banca: <a href="{% url 'produtor' produto.produtor.pk %}">{{ produto.produtor.nome_propriedade }}</a> · {{ produto.produtor.cidade }}</p>
+      {% if distancia != None %}<p class="distancia">{{ distancia }} km de você</p>{% endif %}
+      {% if produto.a_venda %}
+        <p class="estoque">{{ produto.quantidade }} em estoque</p>
+        <form method="post" action="{% url 'carrinho_adicionar' produto.pk %}" class="acoes">
+          {% csrf_token %}
+          <input type="hidden" name="proxima" value="ficar">
+          <label for="quantidade">Quantidade
+            <input class="campo" id="quantidade" type="number" name="quantidade" value="1" min="1" max="{{ produto.quantidade }}" step="1">
+          </label>
+          <button class="botao" type="submit">Colocar no carrinho</button>
+        </form>
+      {% else %}
+        <p class="vazio">Este produto está esgotado.</p>
+      {% endif %}
+      <p class="ajuda">Você reserva aqui. O pagamento é Pix ou dinheiro, direto para {{ produto.produtor.nome_propriedade }}. A plataforma não recebe esse valor.</p>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% if form.non_field_errors %}
+  <div class="erro-campo">{{ form.non_field_errors }}</div>
+{% endif %}
+{% for campo in form %}
+  <div class="linha-campo">
+    {% if campo.field.widget.input_type == 'checkbox' %}
+      <label class="check" for="{{ campo.id_for_label }}">{{ campo }} {{ campo.label }}</label>
+    {% else %}
+      <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+      {{ campo }}
+    {% endif %}
+    {% if campo.help_text %}<p class="ajuda">{{ campo.help_text }}</p>{% endif %}
+    {% for erro in campo.errors %}<p class="erro-campo">{{ erro }}</p>{% endfor %}
+  </div>
+{% endfor %}

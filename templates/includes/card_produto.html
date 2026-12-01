@@ -1,0 +1,26 @@
+{% load loja_tags %}
+<article class="card">
+  <a class="card-midia" href="{% url 'produto' produto.pk %}" aria-label="{{ produto.nome }}">
+    {% if produto.foto %}
+      <img src="{{ produto.foto.url }}" alt="{{ produto.nome }}" loading="lazy">
+    {% else %}
+      {% include "includes/sem_imagem.html" %}
+    {% endif %}
+  </a>
+  <div class="card-corpo">
+    <p class="card-origem">
+      <a href="{% url 'produtor' produto.produtor.pk %}">{{ produto.produtor.nome_propriedade }}</a>
+      · {{ produto.produtor.cidade }}
+    </p>
+    <h3><a href="{% url 'produto' produto.pk %}">{{ produto.nome }}</a></h3>
+    <p class="preco">{{ produto.preco|moeda }} <span>/ {{ produto.unidade|unidade_label }}</span></p>
+    {% if produto.quantidade > 0 %}
+      <p class="estoque">{{ produto.quantidade }} em estoque</p>
+    {% else %}
+      <p class="estoque">Esgotado</p>
+    {% endif %}
+    {% if produto.distancia_km != None %}
+      <p class="distancia">{{ produto.distancia_km }} km de você</p>
+    {% endif %}
+  </div>
+</article>

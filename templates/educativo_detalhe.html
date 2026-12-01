@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}{{ conteudo.titulo }}{% endblock %}
+{% block conteudo %}
+  <p class="card-origem"><a href="{% url 'educativo' %}">Educativo</a></p>
+  <article class="texto">
+    <h1>{{ conteudo.titulo }}</h1>
+    <p><strong>{{ conteudo.resumo }}</strong></p>
+    {{ conteudo.texto|linebreaks }}
+  </article>
+{% endblock %}

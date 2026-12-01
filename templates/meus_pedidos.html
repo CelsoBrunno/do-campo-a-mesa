@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Meus pedidos{% endblock %}
+{% block conteudo %}
+  <h1>Meus pedidos</h1>
+  {% if pedidos %}
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr><th>Pedido</th><th>Produtor</th><th>Quando</th><th>Recebimento</th><th>Pagamento</th><th>Situação</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          {% for pedido in pedidos %}
+            <tr>
+              <td><a href="{% url 'pedido' pedido.pk %}">{{ pedido.numero }}</a></td>
+              <td>{{ pedido.produtor.nome_propriedade }}</td>
+              <td>{{ pedido.criado_em|date:"d/m/Y H:i" }}</td>
+              <td>{{ pedido.get_forma_recebimento_display }}</td>
+              <td>{{ pedido.get_forma_pagamento_display }} · {{ pedido.get_status_pagamento_display }}</td>
+              <td><span class="selo selo-{{ pedido.status }}">{{ pedido.get_status_display }}</span></td>
+              <td>{{ pedido.total|moeda }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vazio">Você ainda não fez pedidos. <a href="{% url 'produtos' %}">Ver produtos</a></p>
+  {% endif %}
+{% endblock %}

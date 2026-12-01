@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <h1>{{ titulo }}</h1>
+  {% if produto and produto.foto %}
+    <p><img class="miniatura" src="{{ produto.foto.url }}" alt="Foto atual de {{ produto.nome }}"></p>
+  {% elif produto %}
+    <p>{% include "includes/sem_imagem.html" with classe="miniatura" %}</p>
+    <p class="ajuda">Sem imagem. Na loja o produto aparece assim até você enviar uma foto.</p>
+  {% endif %}
+  <form method="post" enctype="multipart/form-data" class="formulario">
+    {% csrf_token %}
+    {% include "includes/form_campos.html" %}
+    <button class="botao" type="submit">Salvar produto</button>
+    <a href="{% url 'painel_produtos' %}">Cancelar</a>
+  </form>
+{% endblock %}

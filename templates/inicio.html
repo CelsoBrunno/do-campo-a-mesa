@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+  <section class="abertura">
+    <div>
+      <p class="edicao">Horta, pomar e leite de quem mora perto</p>
+      <h1>O que foi colhido hoje, você reserva aqui.</h1>
+      <p>Escolhe o que ainda tem no sítio, busca na propriedade ou combina a entrega com a família. O Pix cai na conta de quem plantou. Se preferir, paga em dinheiro na hora.</p>
+      <div class="acoes">
+        <a class="botao" href="{% url 'produtos' %}">Ver o que tem hoje</a>
+        <a class="botao botao-secundario" href="{% url 'produtores' %}">Ver as famílias</a>
+      </div>
+    </div>
+    {% if capa %}
+      <figure class="abertura-foto">
+        {% if capa.foto %}
+          <img src="{{ capa.foto.url }}" alt="{{ capa.nome }}, de {{ capa.produtor.nome_propriedade }}">
+        {% else %}
+          {% include "includes/sem_imagem.html" %}
+        {% endif %}
+        <figcaption>{{ capa.nome }} · {{ capa.produtor.nome_propriedade }}, {{ capa.produtor.cidade }}</figcaption>
+      </figure>
+    {% endif %}
+  </section>
+
+  <p class="como">Escolhe a cidade. Separa o que vai levar. Retira no sítio ou chama no WhatsApp. Paga a família, não um aplicativo.</p>
+
+  {% include "includes/faixa_local.html" %}
+
+  <section class="secao">
+    <h2>Na banca agora</h2>
+    {% if destaques %}
+      <div class="grade">
+        {% for produto in destaques %}
+          {% include "includes/card_produto.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="vazio">Ainda não há produtos nesta região. Veja todas as cidades ou cadastre uma banca.</p>
+    {% endif %}
+  </section>
+
+  <section class="secao">
+    <h2>Quem planta</h2>
+    {% if produtores %}
+      <div class="grade grade-produtor">
+        {% for produtor in produtores %}
+          {% include "includes/card_produtor.html" %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="vazio">Nenhum produtor encontrado para este filtro.</p>
+    {% endif %}
+  </section>
+
+  {% if conteudos %}
+    <section class="secao">
+      <h2>Para conversar na escola</h2>
+      <div class="lista-texto">
+        {% for conteudo in conteudos %}
+          <article>
+            <h3><a href="{{ conteudo.get_absolute_url }}">{{ conteudo.titulo }}</a></h3>
+            <p>{{ conteudo.resumo }}</p>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Carrinho{% endblock %}
+{% block conteudo %}
+  <h1>Carrinho</h1>
+  {% if grupos %}
+    <p>Cada família recebe o próprio pedido. O pagamento de cada um vai direto para ela.</p>
+    {% for grupo in grupos %}
+      <section class="grupo-pedido">
+        <h2>{{ grupo.produtor.nome_propriedade }}</h2>
+        <p class="card-origem">{{ grupo.produtor.cidade }} ·
+          {% if grupo.produtor.oferece_entrega %}retirada ou entrega combinada{% else %}só retirada{% endif %}
+        </p>
+        <div class="tabela-wrap">
+          <table>
+            <thead>
+              <tr><th>Produto</th><th>Qtd.</th><th>Subtotal</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for item in grupo.itens %}
+                <tr>
+                  <td><a href="{% url 'produto' item.produto.pk %}">{{ item.produto.nome }}</a></td>
+                  <td>
+                    <form method="post" action="{% url 'carrinho_atualizar' item.produto.pk %}">
+                      {% csrf_token %}
+                      <input class="campo" type="number" name="quantidade" value="{{ item.quantidade }}" min="1" max="{{ item.produto.quantidade }}" aria-label="Quantidade de {{ item.produto.nome }}">
+                      <button class="botao botao-pequeno botao-secundario" type="submit">Atualizar</button>
+                    </form>
+                  </td>
+                  <td>{{ item.subtotal|moeda }}</td>
+                  <td>
+                    <form method="post" action="{% url 'carrinho_remover' item.produto.pk %}">
+                      {% csrf_token %}
+                      <button class="link-botao" type="submit">Remover</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <p class="preco">Subtotal desta banca: {{ grupo.total|moeda }}</p>
+      </section>
+    {% endfor %}
+    <p class="preco">Total: {{ total|moeda }}</p>
+    <a class="botao" href="{% url 'checkout' %}">Concluir pedido</a>
+  {% else %}
+    <p class="vazio">Seu carrinho está vazio. <a href="{% url 'produtos' %}">Ver produtos</a></p>
+  {% endif %}
+{% endblock %}

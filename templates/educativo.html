@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block titulo %}Educativo{% endblock %}
+{% block conteudo %}
+  <h1>Conteúdo para a escola</h1>
+  <p>Textos curtos para discutir circuito curto, preço justo e o lugar da comunidade escolar entre o campo e a mesa. As histórias das famílias ficam na banca de cada produtor e podem ser reescritas depois da entrevista.</p>
+  {% if conteudos %}
+    <div class="grade">
+      {% for conteudo in conteudos %}
+        <article class="card">
+          <div class="card-corpo">
+            <h2><a href="{{ conteudo.get_absolute_url }}">{{ conteudo.titulo }}</a></h2>
+            <p>{{ conteudo.resumo }}</p>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="vazio">Nenhum conteúdo publicado ainda.</p>
+  {% endif %}
+  <p class="ajuda">Os produtos e as histórias iniciais são de demonstração. A família de verdade edita a própria banca. A equipe da escola edita estes textos na administração do site.</p>
+{% endblock %}

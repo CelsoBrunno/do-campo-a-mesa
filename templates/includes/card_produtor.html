@@ -1,0 +1,23 @@
+<article class="card">
+  <a class="card-midia" href="{{ produtor.get_absolute_url }}" aria-label="{{ produtor.nome_propriedade }}">
+    {% if produtor.foto %}
+      <img src="{{ produtor.foto.url }}" alt="{{ produtor.nome_propriedade }}" loading="lazy">
+    {% else %}
+      {% include "includes/sem_imagem.html" %}
+    {% endif %}
+  </a>
+  <div class="card-corpo">
+    <p class="card-origem">{{ produtor.cidade }}{% if produtor.bairro %} · {{ produtor.bairro }}{% endif %}</p>
+    <h3><a href="{{ produtor.get_absolute_url }}">{{ produtor.nome_propriedade }}</a></h3>
+    <p class="estoque">
+      {% if produtor.oferece_entrega %}
+        Retirada ou entrega combinada
+      {% else %}
+        Só retirada na propriedade
+      {% endif %}
+    </p>
+    {% if produtor.distancia_km != None %}
+      <p class="distancia">{{ produtor.distancia_km }} km de você</p>
+    {% endif %}
+  </div>
+</article>

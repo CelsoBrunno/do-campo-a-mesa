@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Pedido {{ pedido.numero }}{% endblock %}
+{% block conteudo %}
+  <p class="card-origem"><a href="{% url 'meus_pedidos' %}">Meus pedidos</a></p>
+  <h1>Pedido {{ pedido.numero }}</h1>
+  <p>
+    <span class="selo selo-{{ pedido.status }}">{{ pedido.get_status_display }}</span>
+    <span class="selo selo-{{ pedido.status_pagamento }}">Pagamento {{ pedido.get_status_pagamento_display|lower }}</span>
+  </p>
+  <p>Banca: <a href="{% url 'produtor' pedido.produtor.pk %}">{{ pedido.produtor.nome_propriedade }}</a></p>
+  <p>Feito em {{ pedido.criado_em|date:"d/m/Y H:i" }}</p>
+  <div class="tabela-wrap">
+    <table>
+      <thead><tr><th>Produto</th><th>Qtd.</th><th>Preço</th><th>Subtotal</th></tr></thead>
+      <tbody>
+        {% for item in pedido.itens.all %}
+          <tr>
+            <td>{{ item.nome_produto }}</td>
+            <td>{{ item.quantidade }} {{ item.unidade|unidade_label }}</td>
+            <td>{{ item.preco_unitario|moeda }}</td>
+            <td>{{ item.subtotal|moeda }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="preco">Total: {{ pedido.total|moeda }}</p>
+  {% if pedido.forma_pagamento == 'pix' %}
+    <p>Pix de {{ pedido.produtor.nome_propriedade }}: <code id="pix-um">{{ pedido.produtor.chave_pix }}</code>
+      <button type="button" class="botao botao-pequeno botao-secundario" data-copiar="pix-um">Copiar Pix</button>
+    </p>
+  {% else %}
+    <p>Pagamento em dinheiro na retirada ou na entrega, direto ao produtor.</p>
+  {% endif %}
+  {% if pedido.forma_recebimento == 'retirada' %}
+    <p>Retirada em {{ pedido.produtor.local_retirada }}.</p>
+  {% else %}
+    <p>Entrega combinada em {{ pedido.endereco_entrega }}.</p>
+  {% endif %}
+  {% if pedido.observacao %}<p>Seu recado: {{ pedido.observacao|linebreaksbr }}</p>{% endif %}
+  {% if pedido.produtor.user.perfil %}
+    <p>Telefone do produtor: {{ pedido.produtor.user.perfil.telefone }}</p>
+    {% with link=pedido.produtor.user.perfil|whatsapp:"Olá, estou falando sobre meu pedido no Do Campo a Mesa." %}
+      {% if link %}<p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Falar no WhatsApp</a></p>{% endif %}
+    {% endwith %}
+  {% endif %}
+  {% if pedido.pode_cancelar_cliente %}
+    <form method="post" action="{% url 'cancelar_pedido' pedido.pk %}">
+      {% csrf_token %}
+      <button class="botao botao-perigo" type="submit">Cancelar pedido</button>
+    </form>
+    <p class="ajuda">Dá para cancelar enquanto o produtor ainda não confirmou. O estoque volta para a banca.</p>
+  {% endif %}
+{% endblock %}

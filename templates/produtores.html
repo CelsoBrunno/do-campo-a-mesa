@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block titulo %}Produtores{% endblock %}
+{% block conteudo %}
+  <h1>Produtores</h1>
+  <p>Cada banca é uma família. O pedido e o pagamento são direto com ela.</p>
+  {% include "includes/faixa_local.html" %}
+  {% if produtores %}
+    <div class="grade">
+      {% for produtor in produtores %}
+        {% include "includes/card_produtor.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="vazio">Nenhum produtor nesta cidade ainda. Tente outra cidade ou veja o mapa.</p>
+  {% endif %}
+{% endblock %}

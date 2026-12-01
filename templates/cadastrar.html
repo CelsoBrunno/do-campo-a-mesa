@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Criar conta{% endblock %}
+{% block conteudo %}
+  <h1>Criar conta</h1>
+  <form method="post" class="formulario" id="form-cadastro">
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="erro-campo">{{ form.non_field_errors }}</div>{% endif %}
+    {% for campo in form %}
+      {% if campo.name == 'nome_propriedade' %}
+        <fieldset id="dados-produtor">
+          <legend>Dados da propriedade</legend>
+      {% endif %}
+      {% if campo.name != 'tipo' %}
+        <div class="linha-campo">
+          {% if campo.field.widget.input_type == 'checkbox' %}
+            <label class="check" for="{{ campo.id_for_label }}">{{ campo }} {{ campo.label }}</label>
+          {% else %}
+            <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+            {{ campo }}
+          {% endif %}
+          {% if campo.help_text %}<p class="ajuda">{{ campo.help_text }}</p>{% endif %}
+          {% for erro in campo.errors %}<p class="erro-campo">{{ erro }}</p>{% endfor %}
+        </div>
+      {% else %}
+        <fieldset>
+          <legend>{{ campo.label }}</legend>
+          <div class="radios">
+            {% for opcao in campo %}
+              <label>{{ opcao.tag }} {{ opcao.choice_label }}</label>
+            {% endfor %}
+          </div>
+          {% for erro in campo.errors %}<p class="erro-campo">{{ erro }}</p>{% endfor %}
+        </fieldset>
+      {% endif %}
+      {% if campo.name == 'info_entrega' %}
+        </fieldset>
+      {% endif %}
+    {% endfor %}
+    <button class="botao" type="submit">Criar conta</button>
+  </form>
+  <p>Já tem conta? <a href="{% url 'entrar' %}">Entrar</a></p>
+{% endblock %}

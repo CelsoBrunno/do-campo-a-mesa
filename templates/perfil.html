@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Meus dados{% endblock %}
+{% block conteudo %}
+  <h1>Meus dados</h1>
+  <p>A cidade daqui define quais produtores aparecem quando você entra, até você escolher outra ou usar “Perto de mim”.</p>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {% include "includes/form_campos.html" %}
+    <button class="botao" type="submit">Salvar</button>
+  </form>
+{% endblock %}

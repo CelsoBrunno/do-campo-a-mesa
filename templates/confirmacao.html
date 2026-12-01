@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Pedido reservado{% endblock %}
+{% block conteudo %}
+  <h1>Pedido reservado</h1>
+  <p>A quantidade já saiu do estoque. Falta pagar direto a cada família, por Pix ou em dinheiro, como você escolheu.</p>
+  {% for pedido in pedidos %}
+    <article class="grupo-pedido">
+      <h2>Pedido {{ pedido.numero }} · {{ pedido.produtor.nome_propriedade }}</h2>
+      <p><span class="selo selo-{{ pedido.status }}">{{ pedido.get_status_display }}</span>
+        <span class="selo selo-{{ pedido.status_pagamento }}">{{ pedido.get_status_pagamento_display }}</span></p>
+      <ul>
+        {% for item in pedido.itens.all %}
+          <li>{{ item.quantidade }} {{ item.unidade|unidade_label }} de {{ item.nome_produto }} — {{ item.subtotal|moeda }}</li>
+        {% endfor %}
+      </ul>
+      <p class="preco">{{ pedido.total|moeda }} direto para {{ pedido.produtor.nome_propriedade }}</p>
+      {% if pedido.forma_pagamento == 'pix' %}
+        <p>Pague por Pix na chave <code id="pix-pedido-{{ pedido.pk }}">{{ pedido.produtor.chave_pix }}</code>
+          <button type="button" class="botao botao-pequeno botao-secundario" data-copiar="pix-pedido-{{ pedido.pk }}">Copiar Pix</button>
+        </p>
+      {% else %}
+        <p>Leve o valor em dinheiro na hora da retirada ou da entrega combinada.</p>
+      {% endif %}
+      {% if pedido.forma_recebimento == 'retirada' %}
+        <p>Retirada em {{ pedido.produtor.local_retirada }}.</p>
+      {% else %}
+        <p>Entrega combinada em {{ pedido.endereco_entrega }}.</p>
+        {% if pedido.produtor.info_entrega %}<p>{{ pedido.produtor.info_entrega }}</p>{% endif %}
+      {% endif %}
+      {% if pedido.produtor.user.perfil %}
+        {% with link=pedido.produtor.user.perfil|whatsapp:"Olá, acabei de fazer um pedido no Do Campo a Mesa." %}
+          {% if link %}<p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Falar no WhatsApp</a></p>{% endif %}
+        {% endwith %}
+      {% endif %}
+      <p><a href="{% url 'pedido' pedido.pk %}">Abrir este pedido</a></p>
+    </article>
+  {% endfor %}
+{% endblock %}

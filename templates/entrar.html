@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Entrar{% endblock %}
+{% block conteudo %}
+  <h1>Entrar</h1>
+  <form method="post" class="formulario">
+    {% csrf_token %}
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% include "includes/form_campos.html" %}
+    <button class="botao" type="submit">Entrar</button>
+  </form>
+  <p>Ainda não tem conta? <a href="{% url 'cadastrar' %}">Criar conta</a></p>
+  <section class="conta-demo">
+    <h2>Contas de demonstração</h2>
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Quem</th><th>Acesso</th><th>Senha</th><th>Detalhe</th></tr></thead>
+        <tbody>
+          {% for conta in contas_demo %}
+            <tr>
+              <td>{{ conta.papel }}</td>
+              <td>{{ conta.acesso }}</td>
+              <td>{{ conta.senha }}</td>
+              <td>{{ conta.detalhe }}</td>
+            </tr>
+          {% endfor %}
+          <tr>
+            <td>Administração</td>
+            <td>{{ admin_demo.usuario }}</td>
+            <td>{{ admin_demo.senha }}</td>
+            <td><a href="{% url 'admin:index' %}">Área administrativa</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}

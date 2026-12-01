@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Meus produtos{% endblock %}
+{% block conteudo %}
+  {% include "includes/nav_painel.html" %}
+  <h1>Produtos</h1>
+  <p><a class="botao" href="{% url 'painel_produto_novo' %}">Cadastrar produto</a></p>
+  {% if produtos %}
+    <div class="tabela-wrap">
+      <table>
+        <thead><tr><th>Foto</th><th>Produto</th><th>Preço</th><th>Estoque</th><th>Na loja</th><th></th></tr></thead>
+        <tbody>
+          {% for produto in produtos %}
+            <tr>
+              <td>
+                {% if produto.foto %}
+                  <img class="miniatura" src="{{ produto.foto.url }}" alt="">
+                {% else %}
+                  {% include "includes/sem_imagem.html" with classe="miniatura" %}
+                {% endif %}
+              </td>
+              <td>{{ produto.nome }}<br><span class="ajuda">{{ produto.categoria.nome }}</span></td>
+              <td>{{ produto.preco|moeda }} / {{ produto.unidade|unidade_label }}</td>
+              <td>{% if produto.quantidade > 0 %}{{ produto.quantidade }}{% else %}sem estoque{% endif %}</td>
+              <td>{% if produto.disponivel %}Sim{% else %}Oculto{% endif %}</td>
+              <td>
+                <a href="{% url 'painel_produto_editar' produto.pk %}">Editar</a>
+                · <a href="{% url 'painel_produto_excluir' produto.pk %}">Excluir</a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="vazio">Nenhum produto ainda. Cadastre o primeiro com foto, preço e quantidade.</p>
+  {% endif %}
+{% endblock %}

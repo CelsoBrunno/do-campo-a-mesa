@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load loja_tags %}
+{% block titulo %}Concluir pedido{% endblock %}
+{% block conteudo %}
+  <h1>Concluir pedido</h1>
+  <p>Ao confirmar, a quantidade fica reservada. Você não paga neste site: o Pix ou o dinheiro vão direto para cada produtor.</p>
+  <form method="post" class="formulario" style="max-width: 760px;">
+    {% csrf_token %}
+    {% for grupo in grupos %}
+      <fieldset class="grupo-pedido" data-recebimento>
+        <legend><strong>{{ grupo.produtor.nome_propriedade }}</strong> · {{ grupo.total|moeda }}</legend>
+        <ul>
+          {% for item in grupo.itens %}
+            <li>{{ item.quantidade }} {{ item.produto.unidade|unidade_label }} de {{ item.produto.nome }} — {{ item.subtotal|moeda }}</li>
+          {% endfor %}
+        </ul>
+        <div class="radios">
+          <label>
+            <input type="radio" name="recebimento_{{ grupo.produtor.pk }}" value="retirada" {% if grupo.recebimento != 'entrega' %}checked{% endif %}>
+            Retirar na propriedade
+          </label>
+          {% if grupo.produtor.oferece_entrega %}
+            <label>
+              <input type="radio" name="recebimento_{{ grupo.produtor.pk }}" value="entrega" {% if grupo.recebimento == 'entrega' %}checked{% endif %}>
+              Combinar entrega em casa
+            </label>
+          {% endif %}
+        </div>
+        {% if grupo.produtor.oferece_entrega %}
+          <div class="linha-campo js-endereco">
+            <label for="endereco-{{ grupo.produtor.pk }}">Endereço da entrega</label>
+            <input class="campo" id="endereco-{{ grupo.produtor.pk }}" name="endereco_{{ grupo.produtor.pk }}" value="{{ grupo.endereco }}">
+            {% if grupo.produtor.info_entrega %}<p class="ajuda">{{ grupo.produtor.info_entrega }}</p>{% endif %}
+          </div>
+        {% else %}
+          <p class="ajuda">Este produtor não combina entrega. A retirada é em {{ grupo.produtor.local_retirada }}.</p>
+        {% endif %}
+        <div class="radios">
+          <label>
+            <input type="radio" name="pagamento_{{ grupo.produtor.pk }}" value="pix" {% if grupo.pagamento != 'dinheiro' %}checked{% endif %}>
+            Pix direto ao produtor
+          </label>
+          <label>
+            <input type="radio" name="pagamento_{{ grupo.produtor.pk }}" value="dinheiro" {% if grupo.pagamento == 'dinheiro' %}checked{% endif %}>
+            Dinheiro na retirada ou na entrega
+          </label>
+        </div>
+        <div class="linha-campo">
+          <label for="obs-{{ grupo.produtor.pk }}">Recado para a família (opcional)</label>
+          <textarea class="campo" id="obs-{{ grupo.produtor.pk }}" name="observacao_{{ grupo.produtor.pk }}" rows="3">{{ grupo.observacao }}</textarea>
+          <p class="ajuda">Horário de retirada ou um pedido sobre a entrega. A conversa segue por telefone ou WhatsApp, sem chat no site.</p>
+        </div>
+      </fieldset>
+    {% endfor %}
+    <p class="preco">Total a pagar direto aos produtores: {{ total|moeda }}</p>
+    <button class="botao" type="submit">Confirmar pedido</button>
+  </form>
+{% endblock %}

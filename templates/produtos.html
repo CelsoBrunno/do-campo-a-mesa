@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Produtos{% endblock %}
+{% block conteudo %}
+  <h1>Produtos</h1>
+  {% include "includes/faixa_local.html" %}
+  <form class="busca" method="get" action="{% url 'produtos' %}">
+    <div>
+      <label for="q">Buscar</label>
+      <input class="campo" id="q" type="search" name="q" value="{{ busca }}" placeholder="Nome, banca ou descrição">
+    </div>
+    {% if todas %}<input type="hidden" name="todas" value="1">{% endif %}
+    {% if categoria_ativa %}<input type="hidden" name="categoria" value="{{ categoria_ativa }}">{% endif %}
+    <button class="botao" type="submit">Buscar</button>
+    {% if not todas %}
+      <a class="botao botao-secundario" href="?todas=1{% if busca %}&q={{ busca|urlencode }}{% endif %}{% if categoria_ativa %}&categoria={{ categoria_ativa }}{% endif %}">Incluir outras cidades</a>
+    {% endif %}
+  </form>
+  <div class="chips">
+    <a href="{% url 'produtos' %}?{% if todas %}todas=1&{% endif %}{% if busca %}q={{ busca|urlencode }}{% endif %}" {% if not categoria_ativa %}aria-current="true"{% endif %}>Todas as categorias</a>
+    {% for categoria in categorias %}
+      <a href="?categoria={{ categoria.slug }}{% if todas %}&todas=1{% endif %}{% if busca %}&q={{ busca|urlencode }}{% endif %}" {% if categoria_ativa == categoria.slug %}aria-current="true"{% endif %}>{{ categoria.nome }}</a>
+    {% endfor %}
+  </div>
+  {% if pagina.object_list %}
+    <div class="grade">
+      {% for produto in pagina %}
+        {% include "includes/card_produto.html" %}
+      {% endfor %}
+    </div>
+    {% include "includes/paginacao.html" %}
+  {% else %}
+    <p class="vazio">Nenhum produto encontrado. Troque a cidade, a categoria ou a busca.</p>
+  {% endif %}
+{% endblock %}
