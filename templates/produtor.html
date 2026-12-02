@@ -5,7 +5,7 @@
   <p class="card-origem"><a href="{% url 'produtores' %}">Produtores</a> · {{ produtor.cidade }}</p>
   <div class="layout-produto">
     <div>
-      <div class="produto-foto">
+      <div class="produto-foto moldura">
         {% if produtor.foto %}
           <img src="{{ produtor.foto.url }}" alt="{{ produtor.nome_propriedade }}">
         {% else %}
@@ -28,7 +28,7 @@
         <p>{{ produtor.info_entrega }}</p>
       {% endif %}
       {% if produtor.user.perfil %}
-        <p>Telefone: {{ produtor.user.perfil.telefone }}</p>
+        {% include "includes/telefone.html" with numero=produtor.user.perfil.telefone %}
         {% with link=produtor.user.perfil|whatsapp:"Olá, vi seus produtos no Do Campo a Mesa." %}
           {% if link %}
             <p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Combinar pelo WhatsApp</a></p>

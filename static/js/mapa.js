@@ -20,10 +20,18 @@
   });
 
   var mapa = L.map(caixa);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  var ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 18,
     attribution: '&copy; OpenStreetMap',
   }).addTo(mapa);
+  var falhou = 0;
+  ruas.on('tileerror', function () {
+    falhou += 1;
+    if (falhou === 1) {
+      caixa.insertAdjacentHTML('beforebegin', '<p class="ajuda">O desenho das ruas não carregou. Ele vem da internet (OpenStreetMap). Os pontos das propriedades continuam na lista abaixo.</p>');
+    }
+  });
+  window.setTimeout(function () { mapa.invalidateSize(); }, 100);
 
   if (!pontos.length) {
     mapa.setView([-22.9, -47.06], 9);

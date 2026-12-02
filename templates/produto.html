@@ -4,7 +4,7 @@
 {% block conteudo %}
   <p class="card-origem"><a href="{% url 'produtos' %}">Produtos</a> · {{ produto.categoria.nome }}</p>
   <div class="layout-produto">
-    <div class="produto-foto">
+    <div class="produto-foto moldura">
       {% if produto.foto %}
         <img src="{{ produto.foto.url }}" alt="{{ produto.nome }}">
       {% else %}

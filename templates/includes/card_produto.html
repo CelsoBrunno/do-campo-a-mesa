@@ -1,6 +1,6 @@
 {% load loja_tags %}
 <article class="card">
-  <a class="card-midia" href="{% url 'produto' produto.pk %}" aria-label="{{ produto.nome }}">
+  <a class="card-midia moldura" href="{% url 'produto' produto.pk %}" aria-label="{{ produto.nome }}">
     {% if produto.foto %}
       <img src="{{ produto.foto.url }}" alt="{{ produto.nome }}" loading="lazy">
     {% else %}

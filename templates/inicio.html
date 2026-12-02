@@ -13,11 +13,13 @@
     </div>
     {% if capa %}
       <figure class="abertura-foto">
-        {% if capa.foto %}
-          <img src="{{ capa.foto.url }}" alt="{{ capa.nome }}, de {{ capa.produtor.nome_propriedade }}">
-        {% else %}
-          {% include "includes/sem_imagem.html" %}
-        {% endif %}
+        <div class="moldura">
+          {% if capa.foto %}
+            <img src="{{ capa.foto.url }}" alt="{{ capa.nome }}, de {{ capa.produtor.nome_propriedade }}">
+          {% else %}
+            {% include "includes/sem_imagem.html" %}
+          {% endif %}
+        </div>
         <figcaption>{{ capa.nome }} · {{ capa.produtor.nome_propriedade }}, {{ capa.produtor.cidade }}</figcaption>
       </figure>
     {% endif %}

@@ -40,7 +40,7 @@
   {% endif %}
   {% if pedido.observacao %}<p>Seu recado: {{ pedido.observacao|linebreaksbr }}</p>{% endif %}
   {% if pedido.produtor.user.perfil %}
-    <p>Telefone do produtor: {{ pedido.produtor.user.perfil.telefone }}</p>
+    {% include "includes/telefone.html" with numero=pedido.produtor.user.perfil.telefone %}
     {% with link=pedido.produtor.user.perfil|whatsapp:"Olá, estou falando sobre meu pedido no Do Campo a Mesa." %}
       {% if link %}<p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Falar no WhatsApp</a></p>{% endif %}
     {% endwith %}

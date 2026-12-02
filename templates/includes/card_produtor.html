@@ -1,5 +1,5 @@
 <article class="card">
-  <a class="card-midia" href="{{ produtor.get_absolute_url }}" aria-label="{{ produtor.nome_propriedade }}">
+  <a class="card-midia moldura" href="{{ produtor.get_absolute_url }}" aria-label="{{ produtor.nome_propriedade }}">
     {% if produtor.foto %}
       <img src="{{ produtor.foto.url }}" alt="{{ produtor.nome_propriedade }}" loading="lazy">
     {% else %}

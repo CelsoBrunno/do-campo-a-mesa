@@ -11,12 +11,12 @@
   </p>
   <p>Cliente: {{ pedido.cliente.first_name|default:pedido.cliente.username }}</p>
   {% if pedido.cliente.perfil %}
-    <p>Telefone: {{ pedido.cliente.perfil.telefone }}</p>
+    {% include "includes/telefone.html" with numero=pedido.cliente.perfil.telefone %}
     {% with link=pedido.cliente.perfil|whatsapp:"Olá, recebi seu pedido no Do Campo a Mesa." %}
       {% if link %}<p><a class="botao botao-secundario" href="{{ link }}" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>{% endif %}
     {% endwith %}
   {% else %}
-    <p>Telefone não informado.</p>
+    {% include "includes/telefone.html" %}
   {% endif %}
   <p>{{ pedido.get_forma_recebimento_display }}
     {% if pedido.forma_recebimento == 'entrega' %} em {{ pedido.endereco_entrega }}{% else %} em {{ pedido.produtor.local_retirada }}{% endif %}
