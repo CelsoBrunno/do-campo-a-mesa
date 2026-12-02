@@ -31,5 +31,5 @@
 {% block scripts %}
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   {{ marcadores|json_script:"marcadores" }}
-  <script src="{% static 'js/mapa.js' %}"></script>
+  <script src="{% static 'js/mapa.js' %}?v=5"></script>
 {% endblock %}

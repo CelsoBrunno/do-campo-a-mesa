@@ -20,15 +20,16 @@
   });
 
   var mapa = L.map(caixa);
-  var ruas = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 18,
-    attribution: '&copy; OpenStreetMap',
+  var ruas = L.tileLayer('https://{s}.tile.openstreetmap.fr/osmfr/{z}/{x}/{y}.png', {
+    subdomains: 'abc',
+    maxZoom: 20,
+    attribution: '&copy; OpenStreetMap France',
   }).addTo(mapa);
   var falhou = 0;
   ruas.on('tileerror', function () {
     falhou += 1;
     if (falhou === 1) {
-      caixa.insertAdjacentHTML('beforebegin', '<p class="ajuda">O desenho das ruas não carregou. Ele vem da internet (OpenStreetMap). Os pontos das propriedades continuam na lista abaixo.</p>');
+      caixa.insertAdjacentHTML('beforebegin', '<p class="ajuda">O desenho das ruas não carregou. Os pontos das propriedades continuam na lista abaixo.</p>');
     }
   });
   window.setTimeout(function () { mapa.invalidateSize(); }, 100);
